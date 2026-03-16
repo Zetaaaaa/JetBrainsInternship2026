@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite';
 
-// @ts-ignore
 export default defineConfig({
+    css: {
+        devSourcemap: true,
+    },
     build: {
-        sourcemap: true,
-        outDir: 'dist',
+        sourcemap: true, // should generate both .js.map and .css.map
     },
 });
