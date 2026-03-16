@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --background: linear-gradient(-45deg, #3b82f6, #8b5cf6);
+    --accent-gradient: linear-gradient(-45deg, #3b82f6, #8b5cf6);
+}
+
+.glass-card {
+    @apply relative overflow-hidden rounded-2xl p-10;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease;
+
+    &:hover {
+        transform: translateY(-5px);
+        border-color: theme('colors.blue.400');
+    }
+
+    &::before {
+        content: '';
+        @apply absolute inset-0 -z-10 opacity-20;
+        background: var(--accent-gradient);
+    }
+}
